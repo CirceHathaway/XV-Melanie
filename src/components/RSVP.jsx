@@ -9,7 +9,7 @@ import { db } from '../firebaseConfig';
 export default function RSVP() {
   const [formData, setFormData] = useState({
     asistencia: 'si',
-    adultos: '1',
+    adultos: '0',
     juveniles: '0',
     ninos: '0',
     dieta: 'ninguna',
@@ -184,6 +184,7 @@ export default function RSVP() {
                   onChange={handleChange} 
                   required
                 >
+                  <option value="1">0</option>
                   <option value="1">1</option>
                   <option value="2">2</option>
                   <option value="3">3</option>
