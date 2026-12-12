@@ -9,8 +9,9 @@ import { db } from '../firebaseConfig';
 export default function RSVP() {
   const [formData, setFormData] = useState({
     asistencia: 'si',
-    adultos: '1', 
-    ninos: '0',   
+    adultos: '1',
+    juveniles: '0',
+    ninos: '0',
     dieta: 'ninguna',
     comentarios: ''
   });
@@ -42,7 +43,6 @@ export default function RSVP() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // CAMBIO: Ahora exige el nombre independientemente de si asiste o no
     if (listaNombres.length === 0) {
       alert("Por favor, agrega al menos un nombre para saber de quién se trata.");
       return;
@@ -115,7 +115,6 @@ export default function RSVP() {
           </select>
         </div>
 
-        {/* --- CAMBIO: BLOQUE DE NOMBRES SIEMPRE VISIBLE --- */}
         <div className="form-group">
           <label>
             {formData.asistencia === 'si' 
@@ -174,11 +173,10 @@ export default function RSVP() {
           )}
         </div>
 
-        {/* --- DATOS QUE SOLO IMPORTAN SI ASISTE --- */}
         {formData.asistencia === 'si' && (
           <>
-            <div className="form-row">
-              <div className="form-group half">
+            <div className="form-row" style={{ flexWrap: 'wrap' }}>
+              <div className="form-group half" style={{ minWidth: '120px', justifyContent: 'space-between' }}>
                 <label>Adultos *</label>
                 <select 
                   name="adultos" 
@@ -198,8 +196,30 @@ export default function RSVP() {
                   <option value="10">10</option>
                 </select>
               </div>
-              <div className="form-group half">
-                <label>Niños (menores de 12)</label>
+
+              <div className="form-group half" style={{ minWidth: '120px', justifyContent: 'space-between' }}>
+                <label>Juveniles (8 a 17 años)</label>
+                <select 
+                  name="juveniles" 
+                  value={formData.juveniles} 
+                  onChange={handleChange}
+                >
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+
+              <div className="form-group half" style={{ minWidth: '120px', justifyContent: 'space-between' }}>
+                <label>Niños (menores de 8)</label>
                 <select 
                   name="ninos" 
                   value={formData.ninos} 
@@ -245,7 +265,6 @@ export default function RSVP() {
           </>
         )}
 
-        {/* --- MENSAJE PARA MELANIE SI NO ASISTE --- */}
         {formData.asistencia === 'no' && (
           <div className="form-group">
             <label>Dejale un mensaje a Melanie (Opcional)</label>
